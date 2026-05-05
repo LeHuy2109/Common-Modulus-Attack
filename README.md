@@ -1,17 +1,17 @@
 # RSA Common Modulus Attack Simulation
 
-Repository mô phỏng lỗ hổng bảo mật khi dùng chung Modulo $N$ trong hệ mật RSA, dựa trên tài liệu "Bài giảng Mật mã học cơ sở".
+Repository mô phỏng một hệ thống mã hóa RSA dùng chung module $N$. Đây là sơ hở về toán học, tạo điều kiện cho hacker tấn công vào hệ thống. 
 
 ##  Các thành phần
 
-- `config.py`: Quản lý cấu hình hệ thống, sinh số nguyên tố 1024-bit và lưu trữ Modulo $N$ dùng chung vào `sys_config.json`.
-- `user.py`: Mô phỏng người dùng đăng ký. Sinh cặp khóa $(e, d)$ và lưu khóa công khai vào `public_key.txt`.
-- `sender.py`: Chương trình gửi thông điệp. Chuyển văn bản thành số, mã hóa và ghi lại bản mã vào `capture.txt`.
-- `decryption.py`: Chương trình dành cho người nhận hợp lệ để giải mã thông điệp bằng khóa bí mật cá nhân.
-- `prk_recovery.py`: **Tấn công 1** - Tìm khóa bí mật của người khác khi biết khóa của mình và khóa công khai của họ.
-- `common_modulus.py`: **Tấn công 2** - Tìm lại bản rõ khi bắt được 2 bản mã của cùng một thông điệp gửi tới 2 người dùng khác nhau.
+- `config.py`: Quản lý cấu hình hệ thống, sinh cặp số $p, q$ có độ dài 2048-bit và lưu trữ Modulo $N$ dùng chung vào `sys_config.json`.
+- `user.py`: Sinh cặp khóa $(e, d)$ cho người dùng và lưu khóa công khai vào `public_key.txt`.
+- `encryption.py`: Chương trình mã hóa thông điệp. Ghi lại bản mã vào `capture.txt` để mô phỏng hacker bắt được các gói tin được gửi đi.
+- `decryption.py`: Chương trình giải mã thông điệp bằng khóa bí mật hợp lệ.
+- `prk_recovery.py`: **Tấn công đạt mục đích 1: phá vỡ toàn bộ hệ thống** - Tìm khóa bí mật của người khác dựa vào cặp khóa bí mật - công khai đã biết.
+- `common_modulus.py`: **Tấn công đạt mục đích 2: Tìm được bản rõ** - Chương trình giải mã thông điệp khi bắt được 2 bản mã của cùng một thông điệp gửi tới 2 người dùng khác nhau.
 
-## Hướng dẫn sử dụng
+## Luồng hoạt động
 
 ### 1. Khởi tạo và Đăng ký người dùng
 Chạy `user.py` một vài lần để tạo danh sách người dùng trong hệ thống. Mỗi lần chạy, một cặp khóa mới sẽ được sinh ra trên cùng một Modulo $N$.

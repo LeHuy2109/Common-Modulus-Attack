@@ -12,8 +12,8 @@ if os.path.exists(CONFIG_FILE):
         N = data['N']
         PHI = data['PHI']
 else:
-    p = getPrime(1024)
-    q = getPrime(1024)
+    p = getPrime(2048)
+    q = getPrime(2048)
     N = p * q
     PHI = (p - 1) * (q - 1)
     with open(CONFIG_FILE, "w") as f:

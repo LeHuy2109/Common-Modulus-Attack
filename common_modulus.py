@@ -1,3 +1,6 @@
+# tấn công đạt được mục đích 2: Tấn công trong trường hợp hai 
+# khóa công khai là các số nguyên tố cùng nhau
+
 from config import N
 from Crypto.Util.number import inverse, GCD
 
@@ -36,9 +39,12 @@ def attack():
         
     print("Cặp khóa nguyên tố cùng nhau:")
     print("e1 = " + str(e1))   
+    print()
     print("e2 = " + str(e2))
+    print()
     print("Bản mã tương ứng:")
     print("c1 = " + str(c1))
+    print()
     print("c2 = " + str(c2))
 
     # Bước 1

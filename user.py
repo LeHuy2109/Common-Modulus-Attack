@@ -5,7 +5,7 @@ from config import N, PHI
 
 def issue_keypair():
     while True:
-        e = random.randint(3, PHI - 1)
+        e = random.randint(2**32, 2**64)
         if GCD(e, PHI) == 1:
             try:
                 d = inverse(e, PHI)

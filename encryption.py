@@ -4,7 +4,7 @@ def text_to_number(text):
     text_bytes = text.encode('utf-8')
     return int.from_bytes(text_bytes, byteorder='big')
 
-PLAINTEXT = "Xin chao, toi la Le Huy den tu Hoc vien Cong nghe Buu chinh Vien thong"
+PLAINTEXT = "Confidential: We have just discovered a 15% surge in internal asset value just 10 minutes before an emergency board meeting."
 
 def encrypt_session():
     M = text_to_number(PLAINTEXT)
